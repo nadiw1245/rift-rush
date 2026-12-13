@@ -339,3 +339,17 @@ h3{font-size:1.7rem}
  .tourNav{gap:5vw}
 }
 @media(max-width:740px) and (orientation:landscape){.home .display span{display:none}.home .tool.display{padding:0;gap:0}}
+
+/* Non-blocking asset preload pill + centered overlay when entering combat before preload finishes. */
+#loader{position:absolute;right:var(--edge);bottom:max(env(safe-area-inset-bottom),var(--edge));z-index:5;pointer-events:none;transition:opacity .25s ease}
+#loader .loader-card{display:flex;align-items:center;gap:12px;padding:9px 16px;background:rgba(12,7,22,.9);border:1px solid rgba(255,218,39,.45);border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.45);transform:var(--skew)}
+#loader .loader-label,#loader .loader-count{transform:skew(9deg);white-space:nowrap}
+#loader .loader-label{font:1rem Rush;letter-spacing:.04em;text-transform:uppercase;color:var(--warm)}
+#loader .loader-count{font:700 .78rem Inter;color:var(--gold);min-width:3ch;text-align:right}
+#loader .loader-bar{width:clamp(80px,12vw,160px);height:6px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}
+#loader .loader-bar i{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--gold),var(--blue));transform:scaleX(0);transform-origin:0 50%;transition:transform .14s ease-out}
+#loader.blocking{inset:0;right:0;bottom:0;display:grid;place-items:center;background:rgba(8,5,25,.76);backdrop-filter:blur(6px);pointer-events:auto}
+#loader.blocking .loader-card{flex-direction:column;gap:12px;padding:24px 34px;border-color:var(--gold)}
+#loader.blocking .loader-label{font-size:clamp(1.3rem,3vh,1.9rem)}
+#loader.blocking .loader-bar{width:min(68vw,320px);height:9px}
+#loader.done{opacity:0}

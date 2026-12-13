@@ -2,12 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self' data:; font-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self' data:; font-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; manifest-src 'self'; object-src 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#0d071e">
   <title>Rift Rush — Arcade Fighter</title>
   <meta name="description" content="Fight through six rivals, challenge a second player, or practice combos with ten original fighters across twelve arenas in Rift Rush.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rift Rush — Arcade Fighter">
+  <meta property="og:description" content="Fight through six rivals, challenge a second player, or practice combos with ten original fighters across twelve arenas.">
+  <meta property="og:image" content="assets/art/duel.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rift Rush — Arcade Fighter">
+  <meta name="twitter:description" content="10 original fighters, 12 animated arenas, Arcade ladder, Local 2P Versus, Training & DualSense support.">
+  <meta name="twitter:image" content="assets/art/duel.webp">
   <link rel="icon" id="appicon" type="image/webp" href="assets/art/logo.webp">
+  <link rel="apple-touch-icon" href="assets/art/logo.webp">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
@@ -25,6 +35,13 @@
     <div id="touch"></div>
     <div id="tools"></div>
     <div id="veil" hidden></div>
+    <div id="loader" aria-live="polite" hidden>
+      <div class="loader-card">
+        <span class="loader-label">Loading arenas &amp; fighters</span>
+        <div class="loader-bar"><i></i></div>
+        <small class="loader-count">0%</small>
+      </div>
+    </div>
     <div role="status" id="status" aria-live="polite"></div>
   </main>
 

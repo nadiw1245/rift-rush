@@ -16,14 +16,44 @@ function drawStage(id){
   backgroundArt=id;
 }
 const pictures={};
-function fetchArt(name){
-  const pic=new Image();pictures[name]=pic;pic.src=embeddedArt[name];
+const artKeys=[...stages.map(([key])=>key),'portraits','rivals','legends',...Array.from({length:5},(_,i)=>['extra'+i,'guard'+i]).flat(),...roster.flatMap(f=>[f.name.toLowerCase(),f.name.toLowerCase()+'2',f.name.toLowerCase()+'3'])];
+const artProgress={loaded:0,total:artKeys.length,done:false};
+const loaderEl=document.getElementById('loader');
+function syncLoader(blocking=null){
+  if(!loaderEl)return;
+  if(blocking!==null)loaderEl.classList.toggle('blocking',blocking);
+  const pct=Math.min(100,Math.round((artProgress.loaded/artProgress.total)*100));
+  const bar=loaderEl.querySelector('.loader-bar i');
+  const cnt=loaderEl.querySelector('.loader-count');
+  if(bar)bar.style.transform='scaleX('+(pct/100)+')';
+  if(cnt)cnt.textContent=pct+'%';
+  if(artProgress.done){
+    loaderEl.classList.add('done');
+    loaderEl.classList.remove('blocking');
+    setTimeout(()=>{if(artProgress.done)loaderEl.hidden=true;},280);
+  }else if(loaderEl.hidden){
+    loaderEl.hidden=false;
+  }
+}
+function loadImage(pic,url,attempt=0){
+  pic.src=attempt?url+'?r='+attempt:url;
   return pic.decode().catch(()=>new Promise((ok,fail)=>{
     if(pic.complete){if(pic.naturalWidth)ok();else fail();return;}
     pic.onload=ok;pic.onerror=fail;
-  }));
+  })).catch(err=>{
+    if(attempt<2)return new Promise(r=>setTimeout(r,350*(attempt+1))).then(()=>loadImage(pic,url,attempt+1));
+    throw err;
+  });
 }
-const ready=Promise.all([...stages.map(([key])=>key),'portraits','rivals','legends',...Array.from({length:5},(_,i)=>['extra'+i,'guard'+i]).flat(),...roster.flatMap(f=>[f.name.toLowerCase(),f.name.toLowerCase()+'2',f.name.toLowerCase()+'3'])].map(fetchArt)).then(()=>true,()=>false);
+function fetchArt(name){
+  const pic=new Image();pictures[name]=pic;
+  return loadImage(pic,embeddedArt[name]).then(()=>{artProgress.loaded++;syncLoader();});
+}
+syncLoader(false);
+const ready=Promise.all(artKeys.map(fetchArt)).then(
+  ()=>{artProgress.done=true;syncLoader(false);return true;},
+  ()=>{artProgress.done=true;syncLoader(false);return false;}
+);
 // Source bounds and horizontal body pivot for the nine individually drawn poses.
 const poses=[
  [[48,11,290,388,145],[420,39,405,355,165],[852,11,396,384,124],[49,503,274,295,138],[464,417,310,379,151],[864,417,340,381,186],[63,841,241,289,124],[427,820,316,427,169],[913,808,259,440,129]],

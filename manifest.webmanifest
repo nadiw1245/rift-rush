@@ -1,0 +1,18 @@
+{
+  "name": "Rift Rush — Arcade Fighter",
+  "short_name": "Rift Rush",
+  "description": "Fight through six rivals, challenge a second player, or practice combos with ten original fighters across twelve arenas.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0a0617",
+  "theme_color": "#0d071e",
+  "icons": [
+    {
+      "src": "assets/art/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

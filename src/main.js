@@ -85,7 +85,7 @@ function drawTour(){
 async function tour(offset=0){
   if(screen!=='tour'){
     if(loading)return;
-    loading=true;const loaded=await ready;loading=false;
+    loading=true;if(!artProgress.done)syncLoader(true);const loaded=await ready;loading=false;syncLoader(false);
     if(screen!=='home')return;
     if(!loaded){notice('Could not load the arenas. Refresh to retry.');return;}
     change('tour');
@@ -142,7 +142,8 @@ async function begin(solo=false){
   if(loading)return;
   const baseScreen=screen;
   loading=true;
-  const loaded=await ready;loading=false;
+  if(!artProgress.done)syncLoader(true);
+  const loaded=await ready;loading=false;syncLoader(false);
   if(baseScreen!==screen)return;
   if(!loaded){notice('Arena art could not load. Refresh to retry.');return;}
   if(!solo&&mode==='arcade'){ids[1]=ladder[index];stage=arcadeStage(index);}
