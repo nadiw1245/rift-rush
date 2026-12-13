@@ -2,6 +2,7 @@
   <img src="assets/art/logo.webp" alt="Rift Rush Logo" width="380" />
   <h1>Rift Rush — Arcade Fighter</h1>
   <p><strong>10 Original Fighters · 12 Animated Arenas · 60 Hz Combat Engine · Keyboard, DualSense &amp; Touch</strong></p>
+  <p><a href="https://rift-rush-beta.vercel.app"><strong>▶ Play Live on Vercel (rift-rush-beta.vercel.app)</strong></a></p>
   <p>
     <img src="assets/art/duel.webp" alt="Rift Rush Arena Preview" width="760" />
   </p>
