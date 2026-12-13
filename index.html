@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self' data:; font-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#0d071e">
+  <title>Rift Rush — Arcade Fighter</title>
+  <meta name="description" content="Fight through six rivals, challenge a second player, or practice combos with ten original fighters across twelve arenas in Rift Rush.">
+  <link rel="icon" id="appicon" type="image/webp" href="assets/art/logo.webp">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <main id="app" class="home">
+    <div id="scenery"></div>
+    <div id="arena">
+      <canvas id="game" width="1280" height="720" aria-label="Side-view fighting arena"></canvas>
+      <div id="world" aria-hidden="true">
+        <canvas id="backdrop" width="1280" height="720"></canvas>
+        <canvas id="weather" width="1280" height="720"></canvas>
+      </div>
+      <video id="film" loop muted playsinline preload="metadata" src="assets/media/film.webm" hidden aria-hidden="true"></video>
+    </div>
+    <div id="view"></div>
+    <div id="touch"></div>
+    <div id="tools"></div>
+    <div id="veil" hidden></div>
+    <div role="status" id="status" aria-live="polite"></div>
+  </main>
+
+  <script src="src/assets.js"></script>
+  <script src="src/combat.js"></script>
+  <script src="src/demo.js"></script>
+  <script src="src/sheets.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/effects.js"></script>
+  <script src="src/weather.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

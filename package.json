@@ -1,0 +1,9 @@
+{
+  "name": "rift-rush",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rift Rush — Arcade Fighter HTML5 Canvas fighting game with 10 fighters and 12 arenas.",
+  "scripts": {
+    "dev": "npx serve ."
+  }
+}
